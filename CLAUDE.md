@@ -21,7 +21,8 @@ Hablar en español rioplatense (voseo). Ver `README.md` para el flujo funcional.
 
 ## Deploy
 
-- Online: **https://cuadrillas.187.77.224.120.sslip.io** (sslip.io resuelve solo a la IP del VPS, no hace falta DNS). No usar revolucionmotos.tech para este proyecto. Si más adelante hay dominio propio: registro A → 187.77.224.120 y agregarlo en Coolify. El GPS del navegador exige HTTPS.
+- Online: **https://controlcelletrex.site** (dominio propio comprado en DonWeb el 10-dic-2026; DNS en DonWeb con registros A `@` y `www` → 187.77.224.120). En Coolify `www` redirige al dominio sin www. No usar revolucionmotos.tech para este proyecto. El GPS del navegador exige HTTPS.
+- `https://cuadrillas.187.77.224.120.sslip.io` sigue configurado como alias, pero **no usarlo para compartir**: muchos DNS de proveedores, antivirus y redes de empresa bloquean sslip.io y en esos dispositivos no abre.
 - Coolify 4.x en `http://100.117.232.31:8000` (solo por Tailscale). Proyecto `logueo-cuadrillas`, app uuid `5rkggkbr92joq5etqv2qgtjo`,
   volumen persistente `/data` (base SQLite + fotos). Contraseñas en las variables `ADMIN_PASS` y `DEMO_PASS` de Coolify; **nunca en el repo** (es público).
 - Token de API en `.coolify-token` (gitignored). No hay auto-deploy por push. Después de `git push`:
