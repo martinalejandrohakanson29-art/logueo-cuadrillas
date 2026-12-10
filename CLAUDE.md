@@ -1,4 +1,4 @@
-# Logueo de cuadrillas — contexto para Claude
+# Celltrex · Control de Ingresos y EPP — contexto para Claude
 
 Propuesta para una empresa que instala antenas en altura con cuadrillas tercerizadas: después de un accidente grave
 (caída de un operario, dic-2026) la empresa madre quiere prescindir del servicio. El sistema demuestra control de
@@ -13,6 +13,7 @@ Hablar en español rioplatense (voseo). Ver `README.md` para el flujo funcional.
 | `server.js` | Express + SQLite nativo (`node:sqlite`). API, sesiones (cookie `sid`), permisos, fotos en disco. Checklist de fotos (`CATEGORIAS`) y declaraciones (`DECLARACIONES`) se editan acá. |
 | `public/app.js` | SPA sin build, rutas por hash. Comprime fotos en el navegador (1600 px, JPEG) con sello de sitio/fecha/GPS. |
 | `public/styles.css` | Mobile-first; en < 760 px el menú pasa a barra inferior. |
+| `public/img/` | Logos: `celltrex.png` / `celltrex-blanco.png` (empresa que instala, dueña del sistema), `claro.png` (cliente), íconos de la app y favicon (hoja de Celltrex). Fuentes: `D:\claude\Celltrex\logo_color.png` y `logo.jfif`. |
 
 - Estados: `borrador → pendiente → aprobado → finalizado`; `pendiente → rechazado → (corrige) pendiente`.
 - Toda llamada no-GET a `/api` exige el header `X-App: 1` (anti-CSRF). Las fotos se suben como cuerpo crudo `image/*`.

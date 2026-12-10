@@ -1,7 +1,7 @@
 {
-  "name": "Logueo de cuadrillas",
-  "short_name": "Cuadrillas",
-  "description": "Ingreso a sitio con fotos de seguridad y auditoría de Higiene y Seguridad",
+  "name": "Celltrex · Ingresos y EPP",
+  "short_name": "Ingresos y EPP",
+  "description": "Control de ingreso a sitio y EPP de cuadrillas, con auditoría de Higiene y Seguridad",
   "lang": "es-AR",
   "start_url": "/",
   "scope": "/",
@@ -10,8 +10,7 @@
   "background_color": "#12161d",
   "theme_color": "#12161d",
   "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
-    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+    { "src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ]
 }

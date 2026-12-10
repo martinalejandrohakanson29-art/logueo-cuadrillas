@@ -1,4 +1,4 @@
-# Logueo de cuadrillas
+# Celltrex · Control de Ingresos y EPP
 
 Sistema web para que cada cuadrilla de trabajo en altura **registre su ingreso al sitio** (código de sitio,
 ubicación GPS, integrantes y fotos de los elementos de seguridad) y un **técnico de Higiene y Seguridad

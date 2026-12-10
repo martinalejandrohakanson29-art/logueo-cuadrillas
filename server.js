@@ -1,5 +1,5 @@
 'use strict';
-// Logueo de cuadrillas: ingreso a sitio con fotos de seguridad y auditoría de Higiene y Seguridad.
+// Celltrex · Control de Ingresos y EPP: ingreso a sitio con fotos de seguridad y auditoría de Higiene y Seguridad.
 // Un solo proceso: API + archivos estáticos. Datos en SQLite y fotos en disco, todo bajo DATA_DIR.
 
 const express = require('express');
@@ -629,4 +629,4 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: 'Error interno' });
 });
 
-app.listen(PORT, () => console.log(`Logueo de cuadrillas escuchando en :${PORT} (datos en ${DATA_DIR})`));
+app.listen(PORT, () => console.log(`Ingresos y EPP escuchando en :${PORT} (datos en ${DATA_DIR})`));

@@ -1,5 +1,5 @@
 'use strict';
-/* Logueo de cuadrillas — frontend sin build. Rutas por hash: #/, #/nuevo, #/ingreso/:id, #/historial, #/admin */
+/* Celltrex · Control de Ingresos y EPP — frontend sin build. Rutas por hash: #/, #/nuevo, #/ingreso/:id, #/historial, #/admin */
 
 const S = {
   usuario: null,
@@ -187,8 +187,8 @@ function pintarBarra() {
   document.body.classList.add('con-menu');
   const ruta = location.hash.slice(1) || '/';
   const items = S.usuario.rol === 'cuadrilla'
-    ? [['/', 'Inicio', I.inicio()], ['/nuevo', 'Nuevo ingreso', I.mas()], ['/historial', 'Historial', I.lista()]]
-    : [['/', 'Bandeja', I.escudo()], ['/historial', 'Historial', I.lista()], ...(S.usuario.rol === 'admin' ? [['/admin', 'Administración', I.config()]] : [])];
+    ? [['/', 'Inicio', I.inicio()], ['/nuevo', 'Nuevo ingreso', I.mas()], ['/historial', 'Mis ingresos', I.lista()]]
+    : [['/', 'Control HyS', I.escudo()], ['/historial', 'Ingresos', I.lista()], ...(S.usuario.rol === 'admin' ? [['/admin', 'Administración', I.config()]] : [])];
   const pend = S.resumen?.por_estado?.pendiente || 0;
   document.getElementById('menu').innerHTML = items.map(([href, txt, ic]) => {
     const activo = href === '/' ? ruta === '/' : ruta.startsWith(href);
@@ -205,7 +205,7 @@ function pintarBarra() {
     location.hash = '#/';
     render();
   };
-  document.title = (esAuditor() && pend ? `(${pend}) ` : '') + 'Logueo de cuadrillas';
+  document.title = (esAuditor() && pend ? `(${pend}) ` : '') + 'Ingresos y EPP · Celltrex';
 }
 
 async function actualizarResumen() {
@@ -254,13 +254,14 @@ window.render = render;
 function vistaLogin() {
   document.getElementById('barra').hidden = true;
   document.body.classList.remove('con-menu');
-  document.title = 'Ingresar · Logueo de cuadrillas';
+  document.title = 'Ingresar · Ingresos y EPP · Celltrex';
   $app.className = '';
   $app.innerHTML = `
   <div class="login">
     <div class="login-caja">
-      <div class="marca"><span class="marca-icono">${document.querySelector('.marca-icono').innerHTML}</span><span class="marca-texto">Logueo<b>Cuadrillas</b></span></div>
-      <p class="lema">Ingreso seguro a sitio · Trabajo en altura</p>
+      <img class="login-logo" src="/img/celltrex-blanco.png" alt="Celltrex">
+      <h2 class="login-titulo">Control de Ingresos <b>y EPP</b></h2>
+      <p class="lema">Ingreso a sitio · Elementos de protección personal<br>Trabajo en altura</p>
       <form class="tarjeta" id="form-login" autocomplete="on">
         <h1>Ingresar</h1>
         <div class="campo"><label for="usuario">Usuario</label>
@@ -270,6 +271,7 @@ function vistaLogin() {
         <div class="error-form" id="error-login"></div>
         <button class="boton primario ancho grande" type="submit">Ingresar</button>
       </form>
+      <div class="login-cliente"><span>Servicio para</span><img src="/img/claro.png" alt="Claro" width="34" height="34"><b>Claro</b></div>
     </div>
   </div>`;
   const form = document.getElementById('form-login');
@@ -323,7 +325,7 @@ async function vistaInicioCuadrilla(refresco = false) {
       ${activos.map((i) => `<a class="alerta verde" href="#/ingreso/${i.id}" style="text-decoration:none">${I.check(22)}<div><b>Obra autorizada en ${h(i.codigo_sitio)}</b><br>Al terminar y estar todos en tierra, tocá acá para finalizar.</div></a>`).join('')}
       ${pendientes.map((i) => `<a class="alerta ambar" href="#/ingreso/${i.id}" style="text-decoration:none">${I.escudo(22)}<div><b>${h(i.codigo_sitio)}: esperando a Higiene y Seguridad</b><br>No suban a la torre hasta que esté aprobado.</div></a>`).join('')}
       ${rechazados.map((i) => `<a class="alerta rojo" href="#/ingreso/${i.id}" style="text-decoration:none">${I.x(22)}<div><b>${h(i.codigo_sitio)}: rechazado</b><br>${h(i.observacion || '')} — tocá para corregir.</div></a>`).join('')}
-      <a class="cta-nuevo" href="#/nuevo"><span class="circulo">${I.mas(28)}</span><div><b>Nuevo ingreso a sitio</b><span>Registrá la llegada, la ubicación y las fotos de seguridad</span></div></a>
+      <a class="cta-nuevo" href="#/nuevo"><span class="circulo">${I.mas(28)}</span><div><b>Nuevo ingreso a sitio</b><span>Registrá la llegada, la ubicación y las fotos de EPP</span></div></a>
       <h2>Mis últimos ingresos</h2>
       ${listaHtml(ingresos, 'Todavía no registraste ingresos.')}
     </div>`;
@@ -342,7 +344,7 @@ async function vistaBandeja(refresco = false) {
   const pe = resumen.por_estado;
   const hoy = resumen.auditados_hoy;
   $app.innerHTML = `
-    <div class="encabezado"><div><h1>Bandeja de auditoría</h1><p>Se actualiza sola cada 20 segundos.</p></div></div>
+    <div class="encabezado"><div><h1>Control de ingresos y EPP</h1><p>Ingresos a sitio para auditar. Se actualiza sola cada 20 segundos.</p></div></div>
     <div class="indicadores">
       <a class="indicador pendiente" href="#/historial?estado=pendiente"><b>${pe.pendiente}</b><span>Esperando auditoría</span></a>
       <a class="indicador aprobado" href="#/historial?estado=aprobado"><b>${pe.aprobado}</b><span>En obra ahora</span></a>
@@ -359,7 +361,7 @@ async function vistaBandeja(refresco = false) {
 async function vistaHistorial() {
   const params = new URLSearchParams(location.hash.split('?')[1] || '');
   $app.innerHTML = `
-    <div class="encabezado"><div><h1>Historial</h1><p>Todos los ingresos registrados${S.usuario.rol === 'cuadrilla' ? ' por vos' : ''}.</p></div></div>
+    <div class="encabezado"><div><h1>Registro de ingresos</h1><p>Todos los ingresos a sitio registrados${S.usuario.rol === 'cuadrilla' ? ' por vos' : ''}.</p></div></div>
     <form class="filtros" id="filtros">
       <input class="buscar" type="search" name="q" placeholder="Buscar sitio, empresa, tarea…" value="${h(params.get('q') || '')}">
       <select name="estado"><option value="">Todos los estados</option>${Object.entries(NOMBRE_ESTADO).map(([k, v]) => `<option value="${k}" ${params.get('estado') === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
@@ -454,7 +456,7 @@ function vistaNuevo() {
   $app.innerHTML = `
     <div class="angosto">
       <a class="volver" href="#/">${I.atras(18)} Volver</a>
-      <div class="encabezado"><div><h1>Nuevo ingreso a sitio</h1><p>Paso 1 de 2 · Datos y ubicación. Después vas a subir las fotos de seguridad.</p></div></div>
+      <div class="encabezado"><div><h1>Nuevo ingreso a sitio</h1><p>Paso 1 de 2 · Datos y ubicación. Después vas a subir las fotos de EPP y seguridad.</p></div></div>
       <form class="tarjeta" id="form-nuevo" novalidate>
         <div id="bloque-gps">${htmlUbicacion()}</div>
         ${htmlFormDatos()}
@@ -561,7 +563,7 @@ function vistaIngresoEditable() {
   $app.innerHTML = `
     <div class="angosto">
       <a class="volver" href="#/">${I.atras(18)} Volver</a>
-      <div class="encabezado"><div><h1>${h(ing.codigo_sitio)} ${chip(ing.estado)}</h1><p>Paso 2 de 2 · Fotos de seguridad y confirmación</p></div></div>
+      <div class="encabezado"><div><h1>${h(ing.codigo_sitio)} ${chip(ing.estado)}</h1><p>Paso 2 de 2 · Fotos de EPP y declaración</p></div></div>
       ${ing.estado === 'rechazado' ? `<div class="alerta rojo">${I.x(22)}<div><b>Rechazado por ${h(ing.auditado_por_nombre || 'Higiene y Seguridad')}</b> (${fmt.hora(ing.auditado_en)})<br>${h(ing.observacion || '')}<br><span class="chico">Corregí lo indicado y volvé a enviar.</span></div></div>` : ''}
       <div class="alerta ambar">${I.escudo(22)}<div><b>No suban a la torre</b> hasta que Higiene y Seguridad apruebe el inicio de obra.</div></div>
 
@@ -574,7 +576,7 @@ function vistaIngresoEditable() {
       </section>
 
       <section class="tarjeta">
-        <h2>Fotos de seguridad</h2>
+        <h2>Fotos de EPP y seguridad</h2>
         <p class="chico">Sacá las fotos en el momento, en el sitio. Cada foto queda sellada con fecha, hora y ubicación.</p>
         <div id="categorias">${S.config.categorias.map((c, i) => htmlCategoria(c, i + 1)).join('')}</div>
       </section>
@@ -781,7 +783,7 @@ function vistaIngresoLectura() {
           ${S.config.declaraciones.map((x) => `<div class="chico" style="color:var(--tinta);padding:.2rem 0">${ing.declaraciones[x.id] ? '✅' : '❌'} ${h(x.texto)}</div>`).join('')}
         </section>
         <section class="tarjeta">
-          <h2>Fotos (${fotos.length})</h2>
+          <h2>Fotos de EPP (${fotos.length})</h2>
           <div class="cats-lectura">${porCat.map(({ c, fs }) => (fs.length || c.obligatoria) ? `<div class="cat-lectura${fs.length > 1 ? ' doble' : ''}"><h3>${h(c.titulo)} ${fs.length ? `<span class="chico">(${fs.length})</span>` : '<span class="marca-alerta">SIN FOTO</span>'}</h3>
             ${fs.length ? `<div class="fotos grandes">${fs.map((f) => `<button type="button" class="miniatura" data-ver="${f.id}"><img src="${f.url}" alt="${h(c.titulo)}" loading="lazy">${f.origen === 'galeria' || f.foto_vieja ? `<span class="marca-alerta">${f.foto_vieja ? 'ANTIGUA' : 'GALERÍA'}</span>` : ''}</button>`).join('')}</div>` : ''}</div>` : '').join('')}</div>
         </section>
