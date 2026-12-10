@@ -319,7 +319,7 @@ async function vistaInicioCuadrilla(refresco = false) {
   const rechazados = ingresos.filter((i) => i.estado === 'rechazado');
   $app.innerHTML = `
     <div class="angosto">
-      <div class="encabezado"><div><h1>Hola, ${h(S.usuario.nombre.split(' ')[0])}</h1><p>${h(S.usuario.empresa || '')}</p></div></div>
+      <div class="encabezado"><div><p>${h(S.usuario.empresa || '')}</p></div></div>
       ${activos.map((i) => `<a class="alerta verde" href="#/ingreso/${i.id}" style="text-decoration:none">${I.check(22)}<div><b>Obra autorizada en ${h(i.codigo_sitio)}</b><br>Al terminar y estar todos en tierra, tocá acá para finalizar.</div></a>`).join('')}
       ${pendientes.map((i) => `<a class="alerta ambar" href="#/ingreso/${i.id}" style="text-decoration:none">${I.escudo(22)}<div><b>${h(i.codigo_sitio)}: esperando a Higiene y Seguridad</b><br>No suban a la torre hasta que esté aprobado.</div></a>`).join('')}
       ${rechazados.map((i) => `<a class="alerta rojo" href="#/ingreso/${i.id}" style="text-decoration:none">${I.x(22)}<div><b>${h(i.codigo_sitio)}: rechazado</b><br>${h(i.observacion || '')} — tocá para corregir.</div></a>`).join('')}
