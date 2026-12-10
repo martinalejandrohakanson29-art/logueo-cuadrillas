@@ -21,8 +21,7 @@ Hablar en español rioplatense (voseo). Ver `README.md` para el flujo funcional.
 
 ## Deploy
 
-- Online: **https://cuadrillas.187.77.224.120.sslip.io** (dominio sslip.io con HTTPS de Let's Encrypt; el GPS del navegador exige HTTPS).
-  Para un dominio propio: crear el registro DNS apuntando a `187.77.224.120` y cambiar el dominio de la app en Coolify.
+- Online: **https://cuadrillas.revolucionmotos.tech** (registro A en hPanel de Hostinger → 187.77.224.120) y de respaldo **https://cuadrillas.187.77.224.120.sslip.io**. El GPS del navegador exige HTTPS.
 - Coolify 4.x en `http://100.117.232.31:8000` (solo por Tailscale). Proyecto `logueo-cuadrillas`, app uuid `5rkggkbr92joq5etqv2qgtjo`,
   volumen persistente `/data` (base SQLite + fotos). Contraseñas en las variables `ADMIN_PASS` y `DEMO_PASS` de Coolify; **nunca en el repo** (es público).
 - Token de API en `.coolify-token` (gitignored). No hay auto-deploy por push. Después de `git push`:
