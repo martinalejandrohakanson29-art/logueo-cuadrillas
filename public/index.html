@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Logueo de cuadrillas</title>
+  <meta name="theme-color" content="#12161d">
+  <meta name="description" content="Ingreso a sitio de cuadrillas de trabajo en altura con auditoría de Higiene y Seguridad">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="/styles.css?v=2">
+</head>
+<body>
+  <header class="barra" id="barra" hidden>
+    <a class="marca" href="#/">
+      <span class="marca-icono" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28"><path d="M16 3 9 29h3l1.4-5.5h5.2L20 29h3L16 3Zm-1.8 17.5L16 13l1.8 7.5h-3.6Z" fill="currentColor"/><path d="M6 8a12 12 0 0 1 4-4M26 8a12 12 0 0 0-4-4M3 11a16 16 0 0 1 4-6M29 11a16 16 0 0 0-4-6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+      </span>
+      <span class="marca-texto">Logueo<b>Cuadrillas</b></span>
+    </a>
+    <nav class="menu" id="menu"></nav>
+    <div class="usuario" id="barra-usuario"></div>
+  </header>
+  <main id="app" class="contenido" aria-live="polite"></main>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <div id="visor" class="visor" hidden></div>
+  <script src="/app.js?v=2"></script>
+</body>
+</html>
